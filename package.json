@@ -1,0 +1,65 @@
+{
+  "name": "messenger-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "svg": "npx @neodx/svg --group --root src/assets -o public/sprite -d src/shared/lib/sprite/sprite.gen.ts --reset-unknown-colors true",
+    "api": "swagger-typescript-api -p http://95.163.240.197/api-doc-json -o ./src/shared/api --axios --name api-generated.ts",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "eslint"
+    ],
+    "*.{css,scss,html,json}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^1.9.5",
+    "@types/node": "18.15.11",
+    "@types/react": "18.0.35",
+    "@types/react-dom": "18.0.11",
+    "@types/react-modal": "^3.16.0",
+    "autoprefixer": "10.4.14",
+    "axios": "^1.4.0",
+    "daisyui": "^2.51.5",
+    "embla-carousel-react": "^8.0.0-rc03",
+    "eslint-config-next": "^13.4.1",
+    "next": "^13.4.1",
+    "postcss": "8.4.21",
+    "re-resizable": "^6.9.9",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-easy-crop": "^4.7.4",
+    "react-hook-form": "^7.43.9",
+    "react-hot-toast": "^2.4.1",
+    "react-modal": "^3.16.1",
+    "react-redux": "^8.0.5",
+    "react-textarea-autosize": "^8.4.1",
+    "react-transition-group": "^4.4.5",
+    "tailwindcss": "3.3.1",
+    "typescript": "5.0.4"
+  },
+  "devDependencies": {
+    "@neodx/svg": "^0.2.0",
+    "@types/react-transition-group": "^4.4.5",
+    "dependency-cruiser": "^12.11.1",
+    "eslint": "^8.40.0",
+    "eslint-plugin-boundaries": "^3.1.1",
+    "eslint-plugin-import": "^2.27.5",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-simple-import-sort": "^10.0.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^13.2.1",
+    "prettier": "^2.8.8",
+    "prettier-plugin-tailwindcss": "^0.2.7",
+    "swagger-typescript-api": "^12.0.4",
+    "tailwind-scrollbar": "^3.0.0"
+  }
+}
