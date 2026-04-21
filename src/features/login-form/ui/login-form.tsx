@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 
-import { login } from "@/entities/user";
+import { login, isSeedUserEnabled, seedUserCredentials } from "@/entities/user";
 
 import { routes } from "@/shared/constants";
 import { emailRule, passwordRule } from "@/shared/helpers";
@@ -23,6 +23,7 @@ export const LoginForm = () => {
     register,
     handleSubmit,
     clearErrors,
+    setValue,
     formState: { errors, isValid },
   } = useForm<IFormInputs>({
     mode: "onBlur",
@@ -47,6 +48,12 @@ export const LoginForm = () => {
       success: "Добро пожаловать!",
       error: (err) => err,
     });
+  };
+
+  const handleSeedLogin = () => {
+    setValue("email", seedUserCredentials.email, { shouldValidate: true });
+    setValue("password", seedUserCredentials.password, { shouldValidate: true });
+    void onSubmit(seedUserCredentials);
   };
 
   return (
@@ -80,12 +87,27 @@ export const LoginForm = () => {
           <Button disabled={!isValid} className="min-w-full py-3 text-base" type="submit">
             Войти
           </Button>
+          {isSeedUserEnabled && (
+            <Button
+              className="mt-3 min-w-full bg-secondary py-3 text-base text-white"
+              onClick={handleSeedLogin}
+              type="button"
+            >
+              Быстрый вход (seed user)
+            </Button>
+          )}
           <div className="mt-5 flex justify-center">
             <Link href={routes.REGISTRATION}>
               <p className="text-center text-xs font-medium">Нет аккаунта? Зарегистрируйтесь</p>
             </Link>
           </div>
         </div>
+
+        {isSeedUserEnabled && (
+          <p className="mt-4 text-center text-xs text-base-content/70">
+            Тестовый аккаунт: {seedUserCredentials.email} / {seedUserCredentials.password}
+          </p>
+        )}
 
         <div className="mt-4 flex justify-center gap-2">
           <IconBtn name="social/google" />
